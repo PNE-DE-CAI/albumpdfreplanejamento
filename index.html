@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Álbum da Copa — URE Caieiras — Impressão</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Bebas+Neue&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg-dark:#0a2f6c;
+  --bg-darker:#041a3a;
+  --surface:#0f1a24;
+  --surface2:rgba(10,47,108,.45);
+  --accent:#d32f2f;
+  --accent-dark:#b71c1c;
+  --gold:#ffec9e;
+  --green:#4ade80;
+  --blue:#60a5fa;
+  --text:#e2e8f0;
+  --text-muted:#94a3b8;
+  --text-dim:#4a6a8a;
+  --border:rgba(255,255,255,.08);
+  --border-accent:#d32f2f;
+}
+body{
+  font-family:'Inter',sans-serif;
+  background:linear-gradient(145deg,#0a2f6c 0%,#041a3a 100%);
+  color:var(--text);
+  line-height:1.45;
+  -webkit-print-color-adjust:exact;
+  print-color-adjust:exact;
+}
+
+/* ====== SCREEN CONTROLS ====== */
+.screen-controls{
+  position:fixed;top:0;left:0;right:0;z-index:99999;
+  background:rgba(15,26,36,.95);backdrop-filter:blur(12px);
+  color:#fff;padding:12px 24px;
+  display:flex;align-items:center;gap:16px;
+  font-family:'JetBrains Mono',monospace;font-size:13px;
+  border-bottom:1px solid var(--border);
+  box-shadow:0 4px 20px rgba(0,0,0,.5);
+}
+.screen-controls button{
+  background:linear-gradient(135deg,var(--accent),var(--accent-dark));
+  color:#fff;border:none;padding:10px 28px;border-radius:3rem;
+  font-family:'Bebas Neue',sans-serif;font-size:1.1rem;
+  letter-spacing:.06em;cursor:pointer;transition:transform .2s,box-shadow .2s;
+}
+.screen-controls button:hover{transform:scale(1.03);box-shadow:0 4px 14px rgba(211,47,47,.3)}
+.screen-controls span{opacity:.5;font-size:.75rem}
+@media print{.screen-controls{display:none!important}}
+
+/* ====== PAGE STRUCTURE ====== */
+.page{
+  width:210mm;min-height:297mm;margin:20px auto;
+  background:var(--surface);padding:14mm 12mm 16mm 12mm;
+  box-shadow:0 30px 35px rgba(0,0,0,.5),inset 0 1px 4px rgba(255,255,200,.06);
+  border:1px solid var(--border-accent);
+  border-radius:16px;position:relative;overflow:hidden;
+}
+.page::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3mm;
+  background:linear-gradient(90deg,var(--accent),var(--gold),var(--green),var(--blue));
+}
+@media print{
+  .page{margin:0;padding:10mm 8mm 12mm 8mm;box-shadow:none;border-radius:0;page-break-after:always;width:100%;min-height:0;border-color:var(--accent)}
+  .page:last-child{page-break-after:avoid}
+  @page{size:A4 portrait;margin:0}
+}
+
+/* ====== PAGE FOOTER ====== */
+.page-footer{
+  position:absolute;bottom:5mm;left:12mm;right:12mm;
+  display:flex;justify-content:space-between;align-items:center;
+  font-family:'JetBrains Mono',monospace;font-size:6pt;
+  color:var(--text-dim);
+  border-top:0.5pt solid var(--border);padding-top:2mm;
+}
+@media print{.page-footer{left:8mm;right:8mm;bottom:3mm}}
+
+/* ====== COVER ====== */
+.cover{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;min-height:270mm;padding-top:20mm;
+}
+@media print{.cover{min-height:280mm;padding-top:15mm}}
+.cover-logo{
+  width:46px;height:46px;border-radius:10px;
+  background:#fff;padding:3px;margin-bottom:6mm;
+  box-shadow:0 2mm 6mm rgba(0,0,0,.3);
+}
+.cover-emblem{
+  width:50mm;height:50mm;border-radius:50%;
+  border:1.5mm solid var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  font-size:28mm;margin-bottom:6mm;
+  background:rgba(10,47,108,.9);
+  box-shadow:0 2mm 6mm rgba(0,0,0,.3);
+}
+.cover-title{
+  font-family:'Bebas Neue',sans-serif;font-size:36pt;
+  letter-spacing:.06em;color:var(--gold);line-height:1.05;margin-bottom:2mm;
+}
+.cover-subtitle{
+  font-family:'Bebas Neue',sans-serif;font-size:18pt;
+  letter-spacing:.08em;color:#fff;margin-bottom:6mm;
+}
+.cover-org{font-size:9pt;color:var(--text-muted);line-height:1.7}
+.cover-org strong{color:var(--gold)}
+.cover-badge{
+  margin-top:10mm;display:inline-flex;align-items:center;gap:3mm;
+  background:var(--accent);color:#fff;
+  padding:3mm 8mm;border-radius:3rem;
+  font-family:'JetBrains Mono',monospace;font-size:8pt;font-weight:700;
+  letter-spacing:.08em;
+}
+.cover-badge .dot{width:6px;height:6px;border-radius:50%;background:var(--green)}
+.cover-footer-text{
+  margin-top:12mm;font-family:'JetBrains Mono',monospace;
+  font-size:7pt;color:var(--text-dim);letter-spacing:.04em;
+}
+
+/* ====== INDEX ====== */
+.index-title{
+  font-family:'Bebas Neue',sans-serif;font-size:18pt;
+  letter-spacing:.05em;color:var(--gold);margin-bottom:4mm;
+  padding-bottom:3mm;border-bottom:1px solid var(--border);
+}
+.index-title::before{content:'> ';color:var(--accent);font-weight:700}
+.index-table{width:100%;border-collapse:collapse;font-size:8pt}
+.index-table th{
+  font-family:'JetBrains Mono',monospace;font-size:6pt;
+  text-transform:uppercase;letter-spacing:.08em;color:var(--blue);
+  text-align:left;padding:2mm 2mm;border-bottom:1px solid var(--border);
+}
+.index-table td{padding:1.8mm 2mm;border-bottom:0.3pt solid rgba(255,255,255,.03);vertical-align:middle}
+.index-table tr:nth-child(even){background:rgba(255,255,255,.015)}
+.idx-flag{font-size:11pt}
+.idx-name{font-weight:600;color:var(--text);font-size:7.5pt}
+.idx-school{color:var(--text-muted);font-size:6.5pt;max-width:48mm;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.idx-note{font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--gold);text-align:center;font-size:7.5pt}
+.idx-code{font-family:'JetBrains Mono',monospace;font-size:6.5pt;color:var(--text-dim);letter-spacing:.06em}
+.idx-page{font-family:'JetBrains Mono',monospace;font-size:6.5pt;color:var(--text-dim);text-align:center}
+.idx-group-header td{
+  font-family:'Bebas Neue',sans-serif;font-weight:700;font-size:9pt;
+  color:var(--gold);padding-top:3mm;border-bottom:1px solid var(--accent);
+  letter-spacing:.04em;
+}
+
+/* ====== GROUP HEADER ====== */
+.group-header{
+  display:flex;align-items:center;gap:3mm;
+  margin-bottom:4mm;padding:3mm 4mm;
+  background:rgba(10,47,108,.5);
+  border-radius:8px;border-left:3px solid var(--accent);
+}
+.group-icon{font-size:16pt}
+.group-name{
+  font-family:'Bebas Neue',sans-serif;font-size:14pt;
+  letter-spacing:.05em;color:#fff;line-height:1.1;
+}
+.group-sub{
+  font-size:7pt;color:var(--text-muted);margin-left:auto;
+  font-family:'JetBrains Mono',monospace;letter-spacing:.04em;
+}
+
+/* ====== STICKER GRID ====== */
+.sticker-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;
+}
+
+/* ====== STICKER CARD ====== */
+.sticker{
+  border:2px solid var(--border);border-radius:8px;overflow:hidden;
+  background:rgba(0,0,0,.2);position:relative;
+  display:flex;flex-direction:column;page-break-inside:avoid;
+}
+.sticker-top{
+  background:rgba(10,47,108,.6);
+  padding:1.8mm 2mm 1.2mm;
+  display:flex;align-items:center;gap:1.5mm;
+  border-bottom:0.5pt solid var(--border);
+}
+.sticker-flag{font-size:10pt;line-height:1}
+.sticker-num{
+  font-family:'JetBrains Mono',monospace;font-size:6.5pt;font-weight:700;
+  color:var(--gold);letter-spacing:.06em;
+}
+.sticker-country{
+  font-family:'Bebas Neue',sans-serif;font-size:8pt;
+  letter-spacing:.04em;margin-left:auto;text-align:right;
+  color:#fff;max-width:30mm;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.sticker-body{
+  padding:1.5mm 2mm;flex:1;display:flex;flex-direction:column;gap:0.8mm;
+}
+.sticker-school{
+  font-size:5.5pt;font-weight:600;color:var(--text-muted);
+  line-height:1.2;min-height:4mm;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.sticker-note-row{
+  display:flex;align-items:center;justify-content:center;gap:1.5mm;
+  margin:0.8mm 0;padding:0.8mm 0;
+  border-top:0.3pt solid var(--border);border-bottom:0.3pt solid var(--border);
+}
+.sticker-note-val{
+  font-family:'Bebas Neue',sans-serif;font-size:13pt;
+  color:var(--gold);line-height:1;
+  text-shadow:0 1px 4px rgba(0,0,0,.3);
+}
+.sticker-note-stars{display:flex;gap:0.3mm}
+.sticker-note-stars .star{font-size:5.5pt;color:var(--gold)}
+.sticker-note-stars .star.empty{opacity:.2}
+.sticker-metrics{display:flex;flex-direction:column;gap:0.5mm}
+.metric-row{display:flex;align-items:center;gap:1mm;font-size:5pt}
+.metric-label{color:var(--text-dim);min-width:13mm;font-size:4.5pt;letter-spacing:.02em}
+.metric-bar-bg{
+  flex:1;height:1.6mm;background:rgba(255,255,255,.05);
+  border-radius:1mm;overflow:hidden;
+}
+.metric-bar-fill{height:100%;border-radius:1mm}
+.metric-val{
+  font-family:'JetBrains Mono',monospace;font-size:5pt;font-weight:700;
+  min-width:9mm;text-align:right;color:var(--text);
+}
+.sticker-code{
+  margin-top:0.8mm;text-align:center;
+  font-family:'JetBrains Mono',monospace;font-size:5pt;
+  letter-spacing:.1em;color:var(--text-dim);
+  padding-top:0.8mm;border-top:0.3pt dashed rgba(255,255,255,.08);
+}
+.sticker-bottom-bar{
+  position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--accent),var(--gold));
+}
+.sticker-empty{
+  border-style:dashed;border-color:rgba(255,255,255,.05);opacity:.25;
+}
+
+/* ====== INTERPRETATION ====== */
+.interp-title{
+  font-family:'Bebas Neue',sans-serif;font-size:14pt;
+  letter-spacing:.05em;color:var(--gold);margin-bottom:4mm;
+  padding-bottom:2mm;border-bottom:1px solid var(--border);
+}
+.interp-title::before{content:'> ';color:var(--accent);font-weight:700}
+.interp-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.5mm}
+.interp-card{
+  background:rgba(10,47,108,.35);border:1px solid var(--border);
+  border-radius:6px;padding:2.5mm;
+}
+.interp-card-title{
+  font-family:'JetBrains Mono',monospace;font-size:6pt;font-weight:700;
+  text-transform:uppercase;letter-spacing:.06em;color:var(--blue);
+  margin-bottom:1mm;
+}
+.interp-card p{font-size:6.5pt;color:var(--text-muted);line-height:1.35}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:2.5mm}
+.divider{height:0;border:none;border-top:0.5pt solid var(--border);margin:3mm 0}
+</style>
+</head>
+<body>
+
+<!-- ====== SCREEN CONTROLS ====== -->
+<div class="screen-controls">
+  <img src="https://i.ibb.co/0p01LzxB/logo3de.jpg" alt="" style="height:32px;border-radius:6px;background:#fff;padding:2px">
+  <span>Álbum da Copa — Pré-visualização</span>
+  <button onclick="window.print()">REVELAR PDF</button>
+  <span>Dica: ative "Gráficos de segundo plano" ao imprimir</span>
+</div>
+
+<script>
+/* ============================================================
+   DADOS — 68 ESCOLAS (idênticos ao álbum interativo)
+   ============================================================ */
+const G = [
+{id:'A',nm:'Grupo A',sub:'Américas do Sul',ic:'🌎',col:'#009c3b',items:[
+{id:1,co:'Brasil',f:'🇧🇷',c1:'#009c3b',c2:'#ffdf00',fn:'ALFRIED THEODOR WEISZFLOG',ap:93.7,pp:93.8,pl:8.1,apo:3,sr:5.0,eq:-3.8,aj:.513,nt:8.6,qe:0,cd:'A7F3K'},
+{id:2,co:'Argentina',f:'🇦🇷',c1:'#74acdf',c2:'#ffffff',fn:'PEDRO GALRAO DO NASCIMENTO',ap:91.0,pp:86.3,pl:7.2,apo:3,sr:5.8,eq:-13.4,aj:.497,nt:8.4,qe:0,cd:'9X2QW'},
+{id:3,co:'Colômbia',f:'🇨🇴',c1:'#fcd116',c2:'#003893',fn:'ALBINO FIORE',ap:92.7,pp:86.6,pl:5.9,apo:3,sr:6.5,eq:6.2,aj:.345,nt:8.3,qe:0,cd:'M4T8L'},
+{id:4,co:'Uruguai',f:'🇺🇾',c1:'#0038a8',c2:'#ffffff',fn:'ARMANDO SESTINI',ap:89.2,pp:96.0,pl:5.9,apo:5.4,sr:5.6,eq:-4.6,aj:.523,nt:8.2,qe:0,cd:'Z6P1R'},
+{id:5,co:'Chile',f:'🇨🇱',c1:'#d52b1e',c2:'#0039a6',fn:'ADAIL JARBAS DUCLOS',ap:93.4,pp:96.7,pl:7.7,apo:3,sr:4.4,eq:-3.7,aj:.498,nt:8.1,qe:0,cd:'H8V2C'},
+{id:6,co:'Paraguai',f:'🇵🇾',c1:'#d52b1e',c2:'#0038a8',fn:'OTTO WEISZFLOG',ap:85.8,pp:88.5,pl:7.0,apo:3.17,sr:4.2,eq:-8.6,aj:.677,nt:7.9,qe:0,cd:'B3N7Y'},
+{id:7,co:'Peru',f:'🇵🇪',c1:'#d91023',c2:'#ffffff',fn:'ISAIAS LUIZ MATIAZZO',ap:94.1,pp:81.9,pl:7.1,apo:3,sr:5.4,eq:-5.3,aj:.399,nt:7.8,qe:0,cd:'Q5D9X'},
+{id:8,co:'Equador',f:'🇪🇨',c1:'#ffdd00',c2:'#0039a6',fn:'WALTHER WEISZFLOG',ap:90.1,pp:99.3,pl:8.8,apo:3.67,sr:4.2,eq:null,aj:.360,nt:7.8,qe:0,cd:'L2K8M'},
+{id:9,co:'Bolívia',f:'🇧🇴',c1:'#d52b1e',c2:'#f9e300',fn:'JOSE ROBERTO MELCHIOR DR',ap:79.2,pp:94.2,pl:7.6,apo:3.2,sr:4.6,eq:-17.1,aj:.614,nt:7.7,qe:0,cd:'T7A4Z'}
+]},
+{id:'B',nm:'Grupo B',sub:'Américas Norte/Central',ic:'🗽',col:'#006847',items:[
+{id:10,co:'México',f:'🇲🇽',c1:'#006847',c2:'#ce1126',fn:'IRACI SARTORI VIEIRA DA SILVA',ap:85.8,pp:93.3,pl:6.6,apo:3.17,sr:4.5,eq:-13.7,aj:.531,nt:7.5,qe:0,cd:'W1R6P'},
+{id:11,co:'EUA',f:'🇺🇸',c1:'#3c3b6e',c2:'#b31942',fn:'ODARICO OLIVEIRA NASCIMENTO',ap:85.6,pp:86.6,pl:8.7,apo:3,sr:4.2,eq:-8.3,aj:.719,nt:7.5,qe:0,cd:'C9F3J'},
+{id:12,co:'Canadá',f:'🇨🇦',c1:'#d52b1e',c2:'#ffffff',fn:'NIDE ZAIM CARDOSO',ap:79.7,pp:93.0,pl:6.8,apo:3.4,sr:4.0,eq:-15.2,aj:.742,nt:7.3,qe:0,cd:'E4X2N'},
+{id:13,co:'Costa Rica',f:'🇨🇷',c1:'#002b7f',c2:'#ce1126',fn:'LENITA CORREA CAMARGO',ap:91.0,pp:89.5,pl:8.0,apo:3.33,sr:4.6,eq:-0.6,aj:.600,nt:7.2,qe:0,cd:'U8M5B'},
+{id:14,co:'Panamá',f:'🇵🇦',c1:'#d52b1e',c2:'#0039a6',fn:'ULYSSES SANCHES RAMIRES',ap:87.3,pp:85.2,pl:7.4,apo:3,sr:3.9,eq:-8.2,aj:.813,nt:7.2,qe:0,cd:'G7Q1L'},
+{id:15,co:'Jamaica',f:'🇯🇲',c1:'#009b3a',c2:'#fed100',fn:'ALADINO POLON',ap:87.4,pp:97.0,pl:8.3,apo:6,sr:4.5,eq:11.3,aj:.460,nt:7.1,qe:0,cd:'P6D2T'},
+{id:16,co:'Honduras',f:'🇭🇳',c1:'#0039a6',c2:'#0073cf',fn:'DR. MARIO TOLEDO DE MORAES',ap:83.5,pp:79.8,pl:5.4,apo:3.5,sr:4.6,eq:-7.2,aj:.768,nt:7.1,qe:0,cd:'Y3H9R'},
+{id:17,co:'Venezuela',f:'🇻🇪',c1:'#ffcc00',c2:'#0039a6',fn:'ELCIO JOSE PEREIRA COTRIM',ap:92.5,pp:86.8,pl:8.3,apo:3,sr:2.9,eq:null,aj:.647,nt:7.1,qe:0,cd:'K1Z8V'}
+]},
+{id:'C',nm:'Grupo C',sub:'Europa I',ic:'🏰',col:'#002395',items:[
+{id:18,co:'França',f:'🇫🇷',c1:'#002395',c2:'#ef4135',fn:'CARLOS AUGUSTO DE PADUA FLEURY',ap:78.4,pp:90.7,pl:6.7,apo:3,sr:4.5,eq:-19.0,aj:.494,nt:7.0,qe:0,cd:'D5L4W'},
+{id:19,co:'Alemanha',f:'🇩🇪',c1:'#000000',c2:'#dd0000',fn:'ARTHUR WEINGRILL',ap:76.3,pp:96.4,pl:6.6,apo:3.33,sr:6.3,eq:-2.7,aj:.424,nt:7.0,qe:0,cd:'R2C7M'},
+{id:20,co:'Inglaterra',f:'🏴󠁧󠁢󠁥󠁮󠁧󠁿',c1:'#cf081f',c2:'#ffffff',fn:'ANA MARIA GARRIDO ORLANDIN',ap:89.4,pp:87.5,pl:6.0,apo:3,sr:3.0,eq:null,aj:.858,nt:6.9,qe:0,cd:'43TRE'},
+{id:21,co:'Espanha',f:'🇪🇸',c1:'#c60b1e',c2:'#ffc400',fn:'JOAQUIM MARQUES DA SILVA SOBRINHO',ap:86.1,pp:92.3,pl:9.2,apo:2.67,sr:3.5,eq:null,aj:.501,nt:6.8,qe:0,cd:'JN5T3'},
+{id:22,co:'Itália',f:'🇮🇹',c1:'#009246',c2:'#ce2b37',fn:'AZEVEDO SOARES',ap:88.9,pp:93.4,pl:6.7,apo:3,sr:4.0,eq:1.6,aj:.528,nt:6.7,qe:0,cd:'LKMFE'},
+{id:23,co:'Portugal',f:'🇵🇹',c1:'#006600',c2:'#ff0000',fn:'SUZANA DIAS',ap:94.9,pp:80.7,pl:6.2,apo:3.25,sr:3.0,eq:null,aj:.872,nt:6.7,qe:0,cd:'67EHJ'},
+{id:24,co:'Holanda',f:'🇳🇱',c1:'#ff6600',c2:'#0039a6',fn:'LUIZ ALEXANDRE DOS SANTOS',ap:79.8,pp:81.9,pl:6.6,apo:3.2,sr:3.7,eq:-15.3,aj:.810,nt:6.7,qe:0,cd:'JKM44'},
+{id:25,co:'Bélgica',f:'🇧🇪',c1:'#000000',c2:'#fae042',fn:'KATIA MARIA TARIFA LEME TONELLI',ap:89.1,pp:74.8,pl:6.7,apo:3,sr:3.9,eq:-0.4,aj:.868,nt:6.7,qe:0,cd:'PLS42'}
+]},
+{id:'D',nm:'Grupo D',sub:'Europa II',ic:'⚽',col:'#c8102e',items:[
+{id:26,co:'Croácia',f:'🇭🇷',c1:'#ff0000',c2:'#171796',fn:'FRANCISCO GONCALVES VIEIRA',ap:90.5,pp:90.1,pl:6.2,apo:3,sr:4.3,eq:5.5,aj:.501,nt:6.6,qe:0,cd:'FDR63'},
+{id:27,co:'Sérvia',f:'🇷🇸',c1:'#c6363c',c2:'#0c4076',fn:'PEDRO LELIS DE SOUZA',ap:83.0,pp:64.4,pl:4.9,apo:3,sr:3.8,eq:-19.3,aj:.619,nt:6.6,qe:0,cd:'FIG27'},
+{id:28,co:'Polônia',f:'🇵🇱',c1:'#dc143c',c2:'#ffffff',fn:'ELVIRA PARADA MANGA',ap:81.8,pp:85.4,pl:7.4,apo:3.17,sr:4.1,eq:-4.4,aj:.807,nt:6.6,qe:0,cd:'X9P6A'},
+{id:29,co:'Suíça',f:'🇨🇭',c1:'#ff0000',c2:'#ffffff',fn:'HERMELINA DE ALBUQUERQUE PASSARELLA',ap:83.4,pp:86.6,pl:6.0,apo:2.6,sr:3.5,eq:-11.4,aj:.822,nt:6.6,qe:0,cd:'F8J3N'},
+{id:30,co:'Dinamarca',f:'🇩🇰',c1:'#c60c30',c2:'#ffffff',fn:'DOMINGOS CAMBIAGHI',ap:85.5,pp:94.4,pl:5.5,apo:2.8,sr:5.2,eq:-3.4,aj:.406,nt:6.5,qe:0,cd:'V1T5Q'},
+{id:31,co:'Suécia',f:'🇸🇪',c1:'#004b87',c2:'#fecc02',fn:'MARIA ZEZA GOMES DE OLIVEIRA',ap:79.6,pp:76.9,pl:8.1,apo:3,sr:4.3,eq:-4.3,aj:.715,nt:6.4,qe:0,cd:'S7U2K'},
+{id:32,co:'Noruega',f:'🇳🇴',c1:'#ba0c2f',c2:'#00205b',fn:'CELESTINA VALENTE LENGENFELDER',ap:85.8,pp:87.0,pl:8.2,apo:3.6,sr:4.8,eq:-0.5,aj:.421,nt:6.4,qe:0,cd:'N4W6B'},
+{id:33,co:'Tchéquia',f:'🇨🇿',c1:'#d7141a',c2:'#11457e',fn:'BAIRRO DO ITAIM',ap:81.2,pp:91.4,pl:6.6,apo:2.67,sr:4.3,eq:7.0,aj:.685,nt:6.3,qe:0,cd:'A2R8Y'},
+{id:34,co:'Áustria',f:'🇦🇹',c1:'#ed2939',c2:'#ffffff',fn:'BENEDITO FAGUNDES MARQUES',ap:82.5,pp:87.6,pl:7.4,apo:3,sr:3.3,eq:null,aj:.544,nt:6.1,qe:0,cd:'Z5M1C'}
+]},
+{id:'E',nm:'Grupo E',sub:'Europa III',ic:'🏔️',col:'#ff6600',items:[
+{id:35,co:'Turquia',f:'🇹🇷',c1:'#e30a17',c2:'#ffffff',fn:'APARECIDO ROBERTO TONELLOTTI',ap:83.9,pp:86.6,pl:5.1,apo:3.2,sr:3.7,eq:-1.7,aj:.828,nt:6.1,qe:0,cd:'H3K9P'},
+{id:36,co:'Rússia',f:'🇷🇺',c1:'#0039a6',c2:'#d52b1e',fn:'WALTER RIBAS DE ANDRADE',ap:91.2,pp:94.6,pl:3.9,apo:1.67,sr:3.4,eq:null,aj:.618,nt:6.0,qe:0,cd:'Q7X4D'},
+{id:37,co:'Ucrânia',f:'🇺🇦',c1:'#005bbb',c2:'#ffd500',fn:'PEDRO PAULO DE AGUIAR',ap:80.3,pp:88.3,pl:7.6,apo:2.13,sr:3.6,eq:-3.0,aj:.877,nt:6.0,qe:0,cd:'L8V6T'},
+{id:38,co:'País de Gales',f:'🏴󠁧󠁢󠁷󠁬󠁳󠁿',c1:'#00ab39',c2:'#ffffff',fn:'PAULO DUARTE',ap:84.5,pp:93.5,pl:5.5,apo:2.6,sr:3.5,eq:-0.3,aj:.779,nt:5.8,qe:0,cd:'T1F2R'},
+{id:39,co:'Escócia',f:'🏴󠁧󠁢󠁳󠁣󠁴󠁿',c1:'#003078',c2:'#ffffff',fn:'ALBERTO GRAF',ap:80.3,pp:75.0,pl:6.6,apo:3,sr:3.7,eq:-4.2,aj:.765,nt:5.8,qe:0,cd:'W5P9M'},
+{id:40,co:'Irlanda',f:'🇮🇪',c1:'#009a49',c2:'#ffffff',fn:'BUENO DE AZEVEDO FILHO',ap:83.3,pp:85.8,pl:4.2,apo:3.71,sr:3.9,eq:2.8,aj:.824,nt:5.7,qe:0,cd:'C4D7A'},
+{id:41,co:'Islândia',f:'🇮🇸',c1:'#003897',c2:'#d72828',fn:'VINCENZO LOBASSI',ap:80.3,pp:91.3,pl:4.0,apo:3.67,sr:3.7,eq:8.7,aj:.773,nt:5.7,qe:0,cd:'E6J3K'},
+{id:42,co:'Finlândia',f:'🇫🇮',c1:'#003580',c2:'#ffffff',fn:'JARDIM SAO FRANCISCO',ap:83.6,pp:82.3,pl:6.4,apo:2,sr:4.7,eq:2.1,aj:.699,nt:5.6,qe:0,cd:'U2Y8L'},
+{id:43,co:'Grécia',f:'🇬🇷',c1:'#0d5eaf',c2:'#ffffff',fn:'JOSE DE BARROS MARTINS EDITOR',ap:82.3,pp:90.4,pl:4.6,apo:3,sr:3.5,eq:-1.5,aj:.886,nt:5.6,qe:0,cd:'G9N5X'}
+]},
+{id:'F',nm:'Grupo F',sub:'África',ic:'🌍',col:'#d4a017',items:[
+{id:44,co:'Marrocos',f:'🇲🇦',c1:'#c1272d',c2:'#006233',fn:'PIETRO PETRI',ap:81.9,pp:81.3,pl:6.7,apo:0.6,sr:3.5,eq:-11.5,aj:.840,nt:5.6,qe:0,cd:'P3Q1V'},
+{id:45,co:'Senegal',f:'🇸🇳',c1:'#00853f',c2:'#fdef42',fn:'IVONE DOS ANJOS DA SILVA CAMPOS',ap:81.5,pp:90.5,pl:5.8,apo:2,sr:4.4,eq:-3.1,aj:.590,nt:5.5,qe:0,cd:'Y7T2F'},
+{id:46,co:'Camarões',f:'🇨🇲',c1:'#007a5e',c2:'#ce1126',fn:'ZILTON BICUDO',ap:76.4,pp:87.2,pl:5.6,apo:3,sr:3.7,eq:1.6,aj:.893,nt:5.5,qe:0,cd:'K8M4C'},
+{id:47,co:'Nigéria',f:'🇳🇬',c1:'#008751',c2:'#ffffff',fn:'JARDIM SILVIA II',ap:79.7,pp:86.4,pl:7.2,apo:3.5,sr:3.5,eq:2.3,aj:.877,nt:5.5,qe:0,cd:'D1Z6W'},
+{id:48,co:'Gana',f:'🇬🇭',c1:'#006b3f',c2:'#fcd116',fn:'JOCIMARA VIEIRA DA SILVA',ap:76.6,pp:87.5,pl:4.1,apo:3.33,sr:3.6,eq:-3.1,aj:.832,nt:5.4,qe:0,cd:'R5H9N'},
+{id:49,co:'Tunísia',f:'🇹🇳',c1:'#e70013',c2:'#ffffff',fn:'OZILDE ALBUQUERQUE PASSARELLA',ap:86.7,pp:84.8,pl:5.1,apo:1.25,sr:3.8,eq:0.0,aj:.739,nt:5.4,qe:5.7,cd:'X3L7B'},
+{id:50,co:'Egito',f:'🇪🇬',c1:'#ce1126',c2:'#ffffff',fn:'OLINDO DARTORA',ap:86.9,pp:95.8,pl:7.3,apo:3,sr:4.3,eq:26.7,aj:.451,nt:5.3,qe:0,cd:'FIG50'},
+{id:51,co:'África do Sul',f:'🇿🇦',c1:'#007749',c2:'#ffb81c',fn:'BENEDITO APARECIDO TAVARES',ap:81.9,pp:84.7,pl:5.7,apo:1.75,sr:4.6,eq:6.0,aj:.515,nt:5.3,qe:0,cd:'F2A8Q'}
+]},
+{id:'G',nm:'Grupo G',sub:'Ásia I',ic:'🏯',col:'#de2910',items:[
+{id:52,co:'Japão',f:'🇯🇵',c1:'#bc002d',c2:'#ffffff',fn:'ISAURA VALENTINI HANSER',ap:88.0,pp:null,pl:4.3,apo:3.67,sr:4.1,eq:-4.8,aj:.725,nt:5.3,qe:0,cd:'V6C1R'},
+{id:53,co:'Coreia do Sul',f:'🇰🇷',c1:'#003478',c2:'#cd2e3a',fn:'JOSE CARLOS DA SILVA JUNIOR',ap:80.1,pp:87.6,pl:5.1,apo:2.5,sr:4.0,eq:8.5,aj:.701,nt:5.3,qe:0,cd:'S4P5T'},
+{id:54,co:'Irã',f:'🇮🇷',c1:'#009b3a',c2:'#ca0020',fn:'JARDIM DAS ROSAS',ap:78.2,pp:87.7,pl:4.7,apo:2.57,sr:3.6,eq:-2.8,aj:.835,nt:5.3,qe:0,cd:'S8M1N'},
+{id:55,co:'Arábia Saudita',f:'🇸🇦',c1:'#006c35',c2:'#ffffff',fn:'CHACARA CAMPONESA JARDIM VASSOURAS',ap:77.5,pp:86.8,pl:4.7,apo:3,sr:3.7,eq:9.7,aj:.861,nt:5.2,qe:0,cd:'N9W3K'},
+{id:56,co:'Austrália',f:'🇦🇺',c1:'#00008b',c2:'#ff0000',fn:'ROGERIO LEVORIN',ap:81.1,pp:80.6,pl:4.6,apo:3.13,sr:3.6,eq:11.8,aj:.854,nt:5.2,qe:0,cd:'A6X2M'},
+{id:57,co:'China',f:'🇨🇳',c1:'#de2910',c2:'#ffde00',fn:'ISAURA DE MIRANDA BOTTO',ap:84.0,pp:91.2,pl:5.1,apo:5,sr:3.8,eq:6.9,aj:.568,nt:5.1,qe:0,cd:'Z8F7D'},
+{id:58,co:'Índia',f:'🇮🇳',c1:'#138808',c2:'#ff9933',fn:'NAIR HANNICKEL ROMARO',ap:74.7,pp:87.3,pl:4.5,apo:2.67,sr:4.3,eq:-0.5,aj:.702,nt:5.1,qe:0,cd:'H1Q4L'},
+{id:59,co:'Catar',f:'🇶🇦',c1:'#8d1b3d',c2:'#ffffff',fn:'JOSE PARADA PROFESSOR',ap:78.9,pp:89.4,pl:5.8,apo:3.43,sr:3.4,eq:6.6,aj:.905,nt:5.0,qe:0,cd:'Q2V9Y'}
+]},
+{id:'H',nm:'Grupo H',sub:'Ásia II & Oceania',ic:'🌏',col:'#007a33',items:[
+{id:60,co:'Emirados Árabes',f:'🇦🇪',c1:'#00732f',c2:'#ff0000',fn:'AFONSO MORENO',ap:77.5,pp:78.1,pl:3.8,apo:3.71,sr:3.5,eq:-8.5,aj:.898,nt:4.9,qe:0,cd:'L3R6P'},
+{id:61,co:'Nova Zelândia',f:'🇳🇿',c1:'#00247d',c2:'#cc142b',fn:'PARQUE CENTO E VINTE II',ap:78.2,pp:85.2,pl:4.6,apo:3.5,sr:3.6,eq:6.3,aj:.907,nt:4.8,qe:0,cd:'T5C8N'},
+{id:62,co:'Iraque',f:'🇮🇶',c1:'#007a3d',c2:'#ce1126',fn:'JARDIM ALEGRIA II',ap:77.1,pp:82.1,pl:3.9,apo:3.33,sr:3.4,eq:-5.8,aj:.916,nt:4.8,qe:0,cd:'W4D1K'},
+{id:63,co:'Omã',f:'🇴🇲',c1:'#db072d',c2:'#00805a',fn:'DR. NELSON MANZANARES',ap:83.0,pp:81.6,pl:6.4,apo:3.33,sr:4.7,eq:-4.9,aj:.591,nt:4.5,qe:0,cd:'C7M2A'},
+{id:64,co:'Bahrein',f:'🇧🇭',c1:'#ce1126',c2:'#ffffff',fn:'BAIRRO JUNDIAIZINHO',ap:79.5,pp:71.2,pl:6.1,apo:3,sr:3.8,eq:3.3,aj:.700,nt:4.3,qe:0,cd:'E9P6X'},
+{id:65,co:'Vietnã',f:'🇻🇳',c1:'#da251d',c2:'#ffcd00',fn:'BELEM DA SERRA',ap:89.4,pp:82.6,pl:7.3,apo:0.33,sr:4.0,eq:9.5,aj:.590,nt:4.2,qe:0,cd:'U3H5T'},
+{id:66,co:'Tailândia',f:'🇹🇭',c1:'#a51931',c2:'#2d2a4a',fn:'LYDIA SCALET WALKER',ap:87.0,pp:82.3,pl:7.0,apo:0.75,sr:3.8,eq:6.3,aj:.750,nt:3.9,qe:0,cd:'G1L8R'},
+{id:67,co:'Indonésia',f:'🇮🇩',c1:'#ff0000',c2:'#ffffff',fn:'RITUCO MITANI',ap:78.9,pp:81.8,pl:5.5,apo:3.33,sr:3.8,eq:13.9,aj:.761,nt:3.9,qe:0,cd:'P2K7W'},
+{id:68,co:'Malásia',f:'🇲🇾',c1:'#cc0001',c2:'#010066',fn:'URE-CAIEIRAS (Geral)',ap:83.5,pp:86.4,pl:6.76,apo:2.99,sr:4.0,eq:-1.19,aj:.736,nt:6.5,qe:1.54,cd:'Y4A9C'}
+]}
+];
+
+/* ====== HELPERS ====== */
+function FP(v){return v==null?'—':v.toFixed(1).replace('.',',')+'%'}
+function F(v){return v==null?'—':(typeof v==='number'?v.toFixed(1).replace('.',','):v)}
+function barP(v,mn,mx){return Math.max(0,Math.min(100,((v-mn)/(mx-mn))*100))}
+function barC(v,mn,mx){
+  if(v==null)return'#64748b';
+  const p=(v-mn)/(mx-mn);
+  if(p>=.75)return'#4ade80';if(p>=.5)return'#fbbf24';if(p>=.25)return'#fb923c';return'#f87171'
+}
+function barCE(v){
+  if(v==null)return'#64748b';if(v>=0)return'#4ade80';if(v>=-5)return'#fbbf24';return'#f87171'
+}
+function starsHTML(n){let s='';for(let i=0;i<4;i++)s+=i<n?'<span class="star">&#9733;</span>':'<span class="star empty">&#9733;</span>';return s}
+function shortName(fn,max){max=max||30;return fn.length>max?fn.substring(0,max-1)+'\u2026':fn}
+
+/* ====== RENDER ====== */
+const body=document.body;
+let pageNum=0;
+let flatIndex=0;
+function footerHTML(l,r){return `<div class="page-footer"><span>${l}</span><span>${r}</span></div>`}
+
+/* -- COVER -- */
+pageNum++;
+body.innerHTML+=`
+<div class="page cover" style="margin-top:60px">
+  <img src="https://i.ibb.co/0p01LzxB/logo3de.jpg" alt="Logo Seduc" class="cover-logo">
+  <div class="cover-emblem">⚽</div>
+  <div class="cover-title">Álbum da Copa</div>
+  <div class="cover-subtitle">Do Replanejamento</div>
+  <div class="cover-org">
+    <strong>URE Caieiras</strong><br>
+    Unidade Regional Ensino — Seduc SP<br><br>
+    67 Escolas &bull; 8 Grupos &bull; Indicadores Educacionais
+  </div>
+  <div class="cover-badge"><span class="dot"></span>68 FIGURINHAS COLE&Ccedil;&Atilde;O COMPLETA</div>
+  <div class="cover-footer-text">Copa REPLANEJAMENTO &bull; URE Caieiras &bull; Seduc SP</div>
+  ${footerHTML('URE Caieiras &bull; Seduc SP','Página '+pageNum)}
+</div>`;
+
+/* -- INDEX PAGE 1 (A-D) -- */
+pageNum++;
+let idx1='';
+G.slice(0,4).forEach(g=>{
+  idx1+=`<tr class="idx-group-header"><td colspan="6">${g.ic} ${g.nm} — ${g.sub}</td></tr>`;
+  g.items.forEach(it=>{
+    flatIndex++;
+    const pad=String(it.id).padStart(2,'0');
+    idx1+=`<tr><td class="idx-flag">${it.f}</td><td class="idx-name">${it.co}</td><td class="idx-school">${shortName(it.fn,34)}</td><td class="idx-note">${it.nt.toFixed(1).replace('.',',')}</td><td class="idx-code">${it.cd}</td><td class="idx-page">p.${Math.ceil(flatIndex/8)+2}</td></tr>`;
+  });
+});
+body.innerHTML+=`
+<div class="page" style="margin-top:20px">
+  <div class="index-title">Índice — Figurinhas 1 a ${flatIndex}</div>
+  <table class="index-table"><thead><tr><th style="width:8mm"></th><th>País</th><th>Escola</th><th style="width:12mm;text-align:center">Nota</th><th style="width:16mm">Código</th><th style="width:10mm;text-align:center">Pág.</th></tr></thead><tbody>${idx1}</tbody></table>
+  ${footerHTML('Álbum da Copa — URE Caieiras','Página '+pageNum)}
+</div>`;
+
+/* -- INDEX PAGE 2 (E-H) -- */
+pageNum++;
+let idx2='';
+const start=flatIndex;
+G.slice(4).forEach(g=>{
+  idx2+=`<tr class="idx-group-header"><td colspan="6">${g.ic} ${g.nm} — ${g.sub}</td></tr>`;
+  g.items.forEach(it=>{
+    flatIndex++;
+    idx2+=`<tr><td class="idx-flag">${it.f}</td><td class="idx-name">${it.co}</td><td class="idx-school">${shortName(it.fn,34)}</td><td class="idx-note">${it.nt.toFixed(1).replace('.',',')}</td><td class="idx-code">${it.cd}</td><td class="idx-page">p.${Math.ceil(flatIndex/8)+2}</td></tr>`;
+  });
+});
+body.innerHTML+=`
+<div class="page" style="margin-top:20px">
+  <div class="index-title">Índice — Figurinhas ${start+1} a 68</div>
+  <table class="index-table"><thead><tr><th style="width:8mm"></th><th>País</th><th>Escola</th><th style="width:12mm;text-align:center">Nota</th><th style="width:16mm">Código</th><th style="width:10mm;text-align:center">Pág.</th></tr></thead><tbody>${idx2}</tbody></table>
+  ${footerHTML('Álbum da Copa — URE Caieiras','Página '+pageNum)}
+</div>`;
+
+/* -- STICKER PAGES -- */
+const metricsDef=[
+  {key:'ap',label:'Aluno Presente',min:70,max:100,unit:'%'},
+  {key:'pp',label:'Prof. Presente',min:60,max:100,unit:'%'},
+  {key:'pl',label:'Plataformas',min:0,max:10,unit:''},
+  {key:'apo',label:'Apoio Pres.',min:0,max:6,unit:''},
+  {key:'sr',label:'SARESP',min:0,max:10,unit:''},
+  {key:'aj',label:'Ajuste Desig.',min:0,max:1,unit:''}
+];
+
+G.forEach(g=>{
+  const chunks=[];
+  for(let i=0;i<g.items.length;i+=8)chunks.push(g.items.slice(i,i+8));
+
+  chunks.forEach((chunk,ci)=>{
+    pageNum++;
+    let stickers='';
+    chunk.forEach(it=>{
+      const pad=String(it.id).padStart(2,'0');
+      const stars=it.nt>=7.5?4:it.nt>=5.5?3:2;
+      const sn=shortName(it.fn,32);
+
+      let met='';
+      metricsDef.forEach(m=>{
+        const v=it[m.key];
+        if(v==null){
+          met+=`<div class="metric-row"><span class="metric-label">${m.label}</span><div class="metric-bar-bg"><div class="metric-bar-fill" style="width:0;background:#64748b"></div></div><span class="metric-val">—</span></div>`;
+        }else{
+          const pct=barP(v,m.min,m.max);
+          const col=m.key==='aj'?(v<=.5?'#4ade80':v<=.7?'#fbbf24':'#f87171'):barC(v,m.min,m.max);
+          const fmt=m.unit==='%'?FP(v):(m.key==='aj'?v.toFixed(3):F(v));
+          met+=`<div class="metric-row"><span class="metric-label">${m.label}</span><div class="metric-bar-bg"><div class="metric-bar-fill" style="width:${pct}%;background:${col}"></div></div><span class="metric-val">${fmt}</span></div>`;
+        }
+      });
+      const eqVal=it.eq==null?'—':(it.eq>0?'+':'')+it.eq.toFixed(1);
+      const eqCol=barCE(it.eq);
+      const eqPct=it.eq==null?0:barP(it.eq,-20,30);
+      met+=`<div class="metric-row"><span class="metric-label">SARESP Eq.</span><div class="metric-bar-bg"><div class="metric-bar-fill" style="width:${eqPct}%;background:${eqCol}"></div></div><span class="metric-val" style="color:${eqCol}">${eqVal}</span></div>`;
+
+      stickers+=`
+      <div class="sticker">
+        <div class="sticker-top">
+          <span class="sticker-flag">${it.f}</span>
+          <span class="sticker-num">#${pad}</span>
+          <span class="sticker-country">${it.co}</span>
+        </div>
+        <div class="sticker-body">
+          <div class="sticker-school">${sn}</div>
+          <div class="sticker-note-row">
+            <span class="sticker-note-val">${it.nt.toFixed(1).replace('.',',')}</span>
+            <div class="sticker-note-stars">${starsHTML(stars)}</div>
+          </div>
+          <div class="sticker-metrics">${met}</div>
+          <div class="sticker-code">Código: ${it.cd}</div>
+        </div>
+        <div class="sticker-bottom-bar" style="background:linear-gradient(90deg,${it.c1||'var(--accent)'},${it.c2||'var(--gold)'})"></div>
+      </div>`;
+    });
+
+    for(let r=0;r<8-chunk.length;r++){
+      stickers+=`<div class="sticker sticker-empty"><div class="sticker-body" style="display:flex;align-items:center;justify-content:center;min-height:36mm"><span style="color:rgba(255,255,255,.1);font-family:'Bebas Neue';font-size:10pt;letter-spacing:.1em">Vazia</span></div></div>`;
+    }
+
+    const chunkLabel=`${chunk[0].co} – ${chunk[chunk.length-1].co}`;
+    body.innerHTML+=`
+    <div class="page" style="margin-top:20px">
+      <div class="group-header">
+        <span class="group-icon">${g.ic}</span>
+        <span class="group-name">${g.nm} — ${g.sub}</span>
+        <span class="group-sub">${chunkLabel}</span>
+      </div>
+      <div class="sticker-grid">${stickers}</div>
+      ${footerHTML('Copa REPLANEJAMENTO &bull; URE Caieiras &bull; Seduc SP','Página '+pageNum)}
+    </div>`;
+  });
+});
+
+/* -- INTERPRETATION PAGE -- */
+pageNum++;
+body.innerHTML+=`
+<div class="page" style="margin-top:20px">
+  <img src="https://i.ibb.co/0p01LzxB/logo3de.jpg" alt="" style="height:28px;border-radius:6px;background:#fff;padding:2px;margin-bottom:4mm">
+  <div class="interp-title">Guia de Indicadores</div>
+  <div class="interp-grid">
+    <div class="interp-card"><div class="interp-card-title">👤 Aluno Presente (AP)</div><p>Percentual médio de frequência dos alunos. Meta: acima de 84%. Valores mais altos indicam maior engajamento estudantil.</p></div>
+    <div class="interp-card"><div class="interp-card-title">👩‍🏫 Prof. Presente (PP)</div><p>Percentual médio de frequência dos professores. Meta: acima de 90%. Indica regularidade do corpo docente.</p></div>
+    <div class="interp-card"><div class="interp-card-title">💻 Plataformas (PL)</div><p>Número médio de plataformas digitais utilizadas pela escola (0 a 10). Reflete o nível de engajamento tecnológico pedagógico.</p></div>
+    <div class="interp-card"><div class="interp-card-title">🤝 Apoio Presencial (APO)</div><p>Frequência de visitas e apoio presencial ofertado aos professores da escola. Escala de 0 a 6. Valores maiores indicam maior suporte.</p></div>
+    <div class="interp-card"><div class="interp-card-title">📊 SARESP (SR)</div><p>Nota média da escola no SARESP (escala 0-10). Quanto maior, melhor o desempenho acadêmico padronizado.</p></div>
+    <div class="interp-card"><div class="interp-card-title">⚖️ SARESP Equidade (EQ)</div><p>Diferença entre desempenho de alunos em situação de vulnerabilidade e a média. Valores positivos indicam equidade; negativos indicam desigualdade.</p></div>
+    <div class="interp-card"><div class="interp-card-title">🔧 Ajuste Desigualdades (AJ)</div><p>Índice de 0 a 1 que mede o ajuste feito para reduzir desigualdades. Valores mais baixos são melhores.</p></div>
+    <div class="interp-card"><div class="interp-card-title">🎓 Qual. Educacional (QE)</div><p>Índice geral de qualidade educacional (escala 0-10). Síntese de múltiplos fatores avaliados pela rede.</p></div>
+  </div>
+  <hr class="divider" style="margin-top:5mm">
+  <div class="interp-title" style="font-size:10pt;margin-top:3mm">Sistema de Estrelas</div>
+  <div class="two-col" style="margin-top:2mm">
+    <div class="interp-card"><div class="interp-card-title">★★★★ — Nota ≥ 7,5</div><p>Desempenho excepcional. Escola destaque no grupo.</p></div>
+    <div class="interp-card"><div class="interp-card-title">★★★ — Nota ≥ 5,5</div><p>Desempenho satisfatório. Em evolução consistente.</p></div>
+  </div>
+  <div style="margin-top:4mm;text-align:center">
+    <div class="interp-card" style="display:inline-block"><div class="interp-card-title">★★ — Nota &lt; 5,5</div><p>Área de atenção. Requer plano de ação prioritário.</p></div>
+  </div>
+  ${footerHTML('Guia de Indicadores &bull; Copa REPLANEJAMENTO','Página '+pageNum)}
+</div>`;
+</script>
+</body>
+</html>
